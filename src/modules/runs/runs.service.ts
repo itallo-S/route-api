@@ -20,7 +20,7 @@ export class RunsService {
       .exec();
 
     return runs.map(run => {
-        console.log('Run map:', run.mapPictureUrl);
+        
         return {
             id: run.id,
             dateTimeUtc: run.dateTimeUtc,
@@ -106,7 +106,7 @@ export class RunsService {
         await this.s3Service.deleteImage(imageKey);
       } catch (error) {
         // Continue with run deletion even if image deletion fails
-        console.error('Error deleting image from S3:', error);
+        
       }
     }
 

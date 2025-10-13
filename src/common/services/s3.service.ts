@@ -90,15 +90,14 @@ export class S3Service {
       // This allows the Android emulator to access the host machine's LocalStack
       const publicUrl = result.Location.replace('localhost', '10.0.2.2');
       
-      this.logger.log(`Image uploaded: ${publicUrl}`);
-      this.logger.log(`Original URL: ${result.Location}`);
+      
       
       return {
         url: publicUrl,
         key: fileName
       };
     } catch (error) {
-      this.logger.error('Error uploading to S3:', error);
+      
       throw new Error('Failed to upload image');
     }
   }
@@ -113,7 +112,7 @@ export class S3Service {
       await this.s3.deleteObject(deleteParams).promise();
       this.logger.log(`Image deleted: ${imageKey}`);
     } catch (error) {
-      this.logger.error('Error deleting from S3:', error);
+      
       throw new Error('Failed to delete image');
     }
   }

@@ -40,10 +40,7 @@ async function bootstrap() {
   const port = process.env.PORT || 8080;
   await app.listen(port, '0.0.0.0');
   
-  console.log(`🚀 Server running on port ${port}`);
-  console.log(`📊 Environment: ${process.env.NODE_ENV || 'development'}`);
-  console.log(`🗄️  MongoDB URI: ${process.env.MONGODB_URI}`);
-  console.log(`☁️  S3 Endpoint: ${process.env.S3_ENDPOINT}`);
+  
 }
 
 bootstrap();

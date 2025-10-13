@@ -37,46 +37,32 @@ export class RunsController {
     @Request() req: any,
     @Body() body: any,
   ): Promise<RunResponseDto> {
-    console.log('=== RUN CREATION DEBUG ===');
-    console.log('Received body:', body);
-    console.log('Body keys:', Object.keys(body));
-    console.log('Body type:', typeof body);
-    console.log('Raw request body:', req.body);
-    console.log('Request headers:', req.headers);
-    console.log('Request files:', req.files);
+    
     
     // Extract files from processed structure
     const mapPicture = req.files?.[0]; // MAP_PICTURE is now the first (and only) file
     
-    console.log('Map picture:', mapPicture ? 'Present' : 'Not present');
+    
     
     // Get RUN_DATA from body (processed by interceptor)
     let runDataString = body.RUN_DATA || body.run_data || body.runData;
 
     // Check if RUN_DATA is provided
     if (!runDataString) {
-      console.error('RUN_DATA not found in request body');
-      console.error('Available fields in body:', Object.keys(body));
-      console.error('Available fields in req.body:', Object.keys(req.body || {}));
-      console.error('Full body content:', JSON.stringify(body, null, 2));
       throw new BadRequestException({
         error: 'BAD_REQUEST',
         message: 'RUN_DATA is required'
       });
     }
 
-    console.log('RUN_DATA found:', runDataString);
-    console.log('RUN_DATA type:', typeof runDataString);
+    
 
     let createRunDto: CreateRunDto;
     
     try {
       createRunDto = JSON.parse(runDataString);
-      console.log('Successfully parsed RUN_DATA:', createRunDto);
+      
     } catch (error) {
-      console.error('JSON Parse Error:', error);
-      console.error('RUN_DATA received:', runDataString);
-      console.error('RUN_DATA length:', runDataString.length);
       throw new BadRequestException({
         error: 'BAD_REQUEST',
         message: `Invalid RUN_DATA JSON format: ${error.message}`
@@ -87,8 +73,7 @@ export class RunsController {
     const validationPipe = new ValidationPipe();
     createRunDto = await validationPipe.transform(createRunDto, { type: 'body', metatype: CreateRunDto });
 
-    console.log('Validated DTO:', createRunDto);
-    console.log('=== END DEBUG ===');
+    
 
     return this.runsService.create(createRunDto, req.user._id, mapPicture);
   }
@@ -98,7 +83,7 @@ export class RunsController {
     @Request() req: any,
     @Body() createRunDto: CreateRunDto,
   ): Promise<RunResponseDto> {
-    console.log('Received JSON run data:', createRunDto);
+    
     
     // Validate the data
     const validationPipe = new ValidationPipe();
